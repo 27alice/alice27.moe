@@ -2,36 +2,45 @@
 	background-color: midnightblue;
 	color: white;
 }
+
 h1 {
 	color: powderblue;
 }
-.button-important {
+
+#love-area {
+	position: relative;
+}
+
+#love-button {
 	background-color: aquamarine;
 	color: midnightblue;
 	border-radius: 4px;
 	font-size: 2rem;
-	padding: 1rem;
+	padding: 0.5rem 1rem;
 }
 
-#overlay {
-	position: fixed;
-	inset: 0;
+.heart {
 	pointer-events: none;
-
-	display: flex;
-	justify-content: center;
-	align-items: center;
-
-	& > #love-emoji {
-		font-size: 20rem;
-		scale: 0;
-	}
+	position: absolute;
+	left: 50%;
+	top: -50%;
+	font-size: 5rem;
+	transform: translate(-50%, -50%) rotate(var(--angle));
+	animation: heart-float 1s ease-out forwards;
 }
 
-#loved {
-	& > #love-emoji {
-		scale: 1;
-		transition: 1s;
+@keyframes heart-float {
+	0% {
+		opacity: 0;
+		transform: translate(-50%, -50%) rotate(var(--angle)) scale(0.6);
 	}
-	opacity: 1;
+	15%,
+	70% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+		transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y) - 4rem))
+			rotate(var(--angle)) scale(1.2);
+	}
 }
